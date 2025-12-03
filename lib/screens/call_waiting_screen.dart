@@ -1,95 +1,274 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'dart:async';
 import 'video_call_screen.dart';
 
 class CallWaitingScreen extends StatefulWidget {
   static const routeName = '/call-waiting';
 
   @override
-  _CallWaitingScreenState createState() => _CallWaitingScreenState();
+  State<CallWaitingScreen> createState() => _CallWaitingScreenState();
 }
 
 class _CallWaitingScreenState extends State<CallWaitingScreen> {
+  late Timer _dotTimer;
+  int _dotCount = 0;
+
   @override
   void initState() {
     super.initState();
-    // Auto navigate to video call after 3 seconds
-    Future.delayed(Duration(seconds: 3), () {
+    _startDotAnimation();
+  }
+
+  void _startDotAnimation() {
+    _dotTimer = Timer.periodic(Duration(milliseconds: 500), (timer) {
       if (mounted) {
-        Navigator.pushReplacementNamed(context, VideoCallScreen.routeName);
+        setState(() {
+          _dotCount = (_dotCount + 1) % 4;
+        });
       }
     });
   }
 
   @override
+  void dispose() {
+    _dotTimer.cancel();
+    super.dispose();
+  }
+
+  String _getDots() {
+    switch (_dotCount) {
+      case 0:
+        return '';
+      case 1:
+        return '.';
+      case 2:
+        return '..';
+      case 3:
+        return '...';
+      default:
+        return '';
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xFFF6F8F6),
-      appBar: AppBar(
-        title: Text(
-          'Connecting...',
-          style: GoogleFonts.poppins(
-            color: Colors.black,
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Color(0xFF4A6B5C), Color(0xFF5A8B7C)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
           ),
         ),
-        backgroundColor: Colors.white,
-        elevation: 0,
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            CircleAvatar(
-              radius: 64,
-              backgroundColor: Color(0xFF355E3B).withOpacity(0.1),
-              child: Icon(
-                Icons.person,
-                color: Color(0xFF355E3B),
-                size: 64,
+        child: SafeArea(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              // Top status bar area
+              Padding(
+                padding: EdgeInsets.all(16),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    SizedBox(width: 40),
+                    Text(
+                      '12:30',
+                      style: GoogleFonts.poppins(
+                        color: Colors.white,
+                        fontSize: 12,
+                      ),
+                    ),
+                    SizedBox(width: 40),
+                  ],
+                ),
               ),
-            ),
-            SizedBox(height: 24),
-            Text(
-              'Dr. Sarah Johnson',
-              style: GoogleFonts.poppins(
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
-                color: Colors.black87,
+              // Center content
+              Column(
+                children: [
+                  // Ringing text with animated dots
+                  Text(
+                    'Ringing${_getDots()}',
+                    style: GoogleFonts.poppins(
+                      color: Colors.white,
+                      fontSize: 24,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  SizedBox(height: 48),
+                  // Doctor avatar
+                  Container(
+                    width: 160,
+                    height: 160,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: Colors.white.withOpacity(0.3),
+                        width: 3,
+                      ),
+                    ),
+                    child: CircleAvatar(
+                      radius: 80,
+                      backgroundColor: Colors.grey[300],
+                      child: Icon(
+                        Icons.person,
+                        color: Colors.grey[600],
+                        size: 80,
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 48),
+                  // Doctor name and status card
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 24),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(16),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.1),
+                            blurRadius: 8,
+                            offset: Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      padding: EdgeInsets.all(16),
+                      child: Column(
+                        children: [
+                          // Doctor initials in circle
+                          Container(
+                            width: 60,
+                            height: 60,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Color(0xFFFFB5C5),
+                            ),
+                            child: Center(
+                              child: Text(
+                                'JP',
+                                style: GoogleFonts.poppins(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                          ),
+                          SizedBox(height: 12),
+                          // Doctor name with status icon
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                'Dr. Prem',
+                                style: GoogleFonts.poppins(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.black87,
+                                ),
+                              ),
+                              SizedBox(width: 8),
+                              Container(
+                                width: 16,
+                                height: 16,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: Colors.grey[400],
+                                ),
+                                child: Icon(
+                                  Icons.check,
+                                  color: Colors.white,
+                                  size: 10,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 8),
+                          Text(
+                            'Jay',
+                            style: GoogleFonts.poppins(
+                              fontSize: 12,
+                              color: Colors.grey[600],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ),
-            SizedBox(height: 8),
-            Text(
-              'Please wait while we connect you',
-              style: TextStyle(
-                color: Colors.grey,
-                fontSize: 14,
+              // Bottom controls
+              Padding(
+                padding: EdgeInsets.all(32),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    // Mute/Video toggle
+                    GestureDetector(
+                      onTap: () {
+                        // Toggle mute
+                      },
+                      child: CircleAvatar(
+                        radius: 28,
+                        backgroundColor: Colors.grey[700],
+                        child: Icon(
+                          Icons.videocam_off,
+                          color: Colors.white,
+                          size: 20,
+                        ),
+                      ),
+                    ),
+                    // Microphone
+                    GestureDetector(
+                      onTap: () {
+                        // Toggle mic
+                      },
+                      child: CircleAvatar(
+                        radius: 28,
+                        backgroundColor: Colors.grey[700],
+                        child: Icon(
+                          Icons.mic,
+                          color: Colors.white,
+                          size: 20,
+                        ),
+                      ),
+                    ),
+                    // Speaker
+                    GestureDetector(
+                      onTap: () {
+                        // Toggle speaker
+                      },
+                      child: CircleAvatar(
+                        radius: 28,
+                        backgroundColor: Colors.white,
+                        child: Icon(
+                          Icons.volume_up,
+                          color: Colors.grey[700],
+                          size: 20,
+                        ),
+                      ),
+                    ),
+                    // End call
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.pop(context);
+                      },
+                      child: CircleAvatar(
+                        radius: 32,
+                        backgroundColor: Colors.red[600],
+                        child: Icon(
+                          Icons.call_end,
+                          color: Colors.white,
+                          size: 24,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            SizedBox(height: 24),
-            SizedBox(
-              width: 50,
-              height: 50,
-              child: CircularProgressIndicator(
-                color: Color(0xFF355E3B),
-              ),
-            ),
-          ],
-        ),
-      ),
-      bottomSheet: Padding(
-        padding: EdgeInsets.all(16),
-        child: SizedBox(
-          width: double.infinity,
-          child: ElevatedButton.icon(
-            onPressed: () => Navigator.pop(context),
-            icon: Icon(Icons.call_end),
-            label: Text('Cancel Call'),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.red,
-              padding: EdgeInsets.symmetric(vertical: 12),
-            ),
+            ],
           ),
         ),
       ),

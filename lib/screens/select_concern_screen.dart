@@ -14,6 +14,7 @@ class _SelectConcernScreenState extends State<SelectConcernScreen> {
 
   final List<Map<String, dynamic>> topConcerns = [
     {
+
       'image': 'assets/images/noun-hypertension.png',
       'label': 'Diabetes',
     },
@@ -136,17 +137,6 @@ class _SelectConcernScreenState extends State<SelectConcernScreen> {
                   ),
                   SizedBox(height: 24),
 
-                  // All Concerns Title
-                  Text(
-                    'All Concerns',
-                    style: GoogleFonts.poppins(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.black87,
-                    ),
-                  ),
-                  SizedBox(height: 12),
-
                   SizedBox(height: 24),
                 ]),
               ),
@@ -155,10 +145,15 @@ class _SelectConcernScreenState extends State<SelectConcernScreen> {
         ),
       ),
       bottomNavigationBar: Container(
+
         width: 360,
         height: 77,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: Color(0xFF3A643B),
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(24),
+            topRight: Radius.circular(24),
+          ),// background color
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.1),
@@ -171,7 +166,7 @@ class _SelectConcernScreenState extends State<SelectConcernScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             _BottomNavItem(
-              image: 'assets/images/home.png',
+              image: 'assets/images/Home.png',
               label: 'Home',
               isSelected: _selectedIndex == 0,
               onTap: () {
@@ -187,7 +182,7 @@ class _SelectConcernScreenState extends State<SelectConcernScreen> {
               },
             ),
             _BottomNavItem(
-              image: 'assets/images/Consult.png',
+              image: 'assets/images/2.png',
               label: 'Consult',
               isSelected: _selectedIndex == 2,
               onTap: () {
@@ -195,7 +190,7 @@ class _SelectConcernScreenState extends State<SelectConcernScreen> {
               },
             ),
             _BottomNavItem(
-              image: 'assets/images/Forum.png',
+              image: 'assets/images/1.png',
               label: 'Forum',
               isSelected: _selectedIndex == 3,
               onTap: () {
@@ -298,14 +293,14 @@ class _BottomNavItem extends StatelessWidget {
         children: [
           Image.asset(
             image,
-            width: 25.8,
-            height: 25.8,
-            color: isSelected ? Color(0xFF355E3B) : Colors.grey,
+            width: 30.8,
+            height: 30.8,
+            color: Colors.white,
             errorBuilder: (context, error, stackTrace) {
               return Icon(
                 Icons.error,
                 size: 25.8,
-                color: isSelected ? Color(0xFF355E3B) : Colors.grey,
+                color: Colors.white,
               );
             },
           ),
@@ -315,7 +310,7 @@ class _BottomNavItem extends StatelessWidget {
             style: GoogleFonts.poppins(
               fontSize: 10,
               fontWeight: FontWeight.w500,
-              color: isSelected ? Color(0xFF355E3B) : Colors.grey,
+              color: Colors.white,
             ),
           ),
         ],

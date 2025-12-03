@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'appointments_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   static const routeName = '/home';
@@ -10,12 +9,40 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  int _selectedIndex = 0;
+  String _selectedFilter = 'All';
+  final List<String> filters = ['All', 'Hair', 'Diabetes', 'Dental'];
 
-  final List<String> appointments = [
-    'Dr. Sarah Johnson - Dec 5, 2:30 PM',
-    'Dr. Michael Chen - Dec 7, 10:00 AM',
-    'Dr. Emily Williams - Dec 10, 3:45 PM',
+  final List<Map<String, dynamic>> doctors = [
+    {
+      'name': 'Dr. Prem',
+      'specialty': 'Gynecology + 2 others',
+      'languages': 'Hindi, English, Telugu',
+      'experience': '7 years',
+      'price': '₹15min Free (5min)',
+      'rating': 4.5,
+      'avatar': 'assets/images/doctor_avatar.png',
+      'isOnline': true,
+    },
+    {
+      'name': 'Dr. Prem',
+      'specialty': 'Gynecology + 2 others',
+      'languages': 'Hindi, English, Telugu',
+      'experience': '7 years',
+      'price': '₹15min Free (5min)',
+      'rating': 4.5,
+      'avatar': 'assets/images/doctor_avatar.png',
+      'isOnline': true,
+    },
+    {
+      'name': 'Dr. Prem',
+      'specialty': 'Gynecology + 2 others',
+      'languages': 'Hindi, English, Telugu',
+      'experience': '7 years',
+      'price': '₹15min Free (5min)',
+      'rating': 4.5,
+      'avatar': 'assets/images/doctor_avatar.png',
+      'isOnline': true,
+    },
   ];
 
   @override
@@ -23,139 +50,112 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       backgroundColor: Color(0xFFF6F8F6),
       appBar: AppBar(
-        title: Text(
-          'Home',
-          style: GoogleFonts.poppins(
-            color: Colors.black,
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
         backgroundColor: Colors.white,
         elevation: 0,
-        actions: [
-          Padding(
-            padding: EdgeInsets.only(right: 16),
-            child: CircleAvatar(
-              backgroundColor: Color(0xFF355E3B),
-              child: Icon(Icons.person, color: Colors.white),
-            ),
-          )
-        ],
-      ),
-      body: ListView(
-        padding: EdgeInsets.all(16),
-        children: [
-          // Hero Banner
-          Container(
-            height: 140,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              gradient: LinearGradient(
-                colors: [Color(0xFF355E3B), Color(0xFF4A7C59)],
-              ),
-            ),
-            child: Center(
-              child: Text(
-                'Welcome to Healthcare',
-                style: GoogleFonts.poppins(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          ),
-          SizedBox(height: 20),
-
-          // Services Section
-          Text(
-            'Services',
-            style: GoogleFonts.poppins(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-              color: Colors.black,
-            ),
-          ),
-          SizedBox(height: 12),
-          GridView.count(
-            crossAxisCount: 3,
-            shrinkWrap: true,
-            physics: NeverScrollableScrollPhysics(),
-            mainAxisSpacing: 12,
-            crossAxisSpacing: 12,
-            childAspectRatio: 1.0,
-            children: [
-              _ServiceButton('Consultation', Icons.local_hospital_outlined),
-              _ServiceButton('Vaccination', Icons.vaccines_outlined),
-              _ServiceButton('Checkup', Icons.health_and_safety_outlined),
-              _ServiceButton('Reports', Icons.assignment_outlined),
-              _ServiceButton('Prescription', Icons.medical_services_outlined),
-              _ServiceButton('Wellness', Icons.favorite_outline),
-            ],
-          ),
-          SizedBox(height: 20),
-
-          // Appointments Section
-          Text(
-            'Appointments',
-            style: GoogleFonts.poppins(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-              color: Colors.black,
-            ),
-          ),
-          SizedBox(height: 12),
-          ...appointments.map((apt) => Padding(
-            padding: EdgeInsets.only(bottom: 12),
-            child: _AppointmentTile(apt),
-          )).toList(),
-
-          SizedBox(height: 20),
-          ElevatedButton(
-            onPressed: () => Navigator.pushNamed(context, AppointmentsScreen.routeName),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Color(0xFF355E3B),
-              padding: EdgeInsets.symmetric(vertical: 12),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-            ),
-            child: Text(
-              'View All Appointments',
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back, color: Colors.black),
+          onPressed: () => Navigator.pop(context),
+        ),
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            SizedBox(),
+            Icon(Icons.folder_outlined, color: Colors.black, size: 24),
+            Text(
+              '₹150',
               style: GoogleFonts.poppins(
-                color: Colors.white,
-                fontWeight: FontWeight.w600,
+                color: Colors.black,
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ],
+        ),
+        centerTitle: false,
+      ),
+      body: Column(
+        children: [
+          // Filter Chips
+          Container(
+            color: Colors.white,
+            padding: EdgeInsets.all(16),
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  ...filters.map((filter) {
+                    return Padding(
+                      padding: EdgeInsets.only(right: 8),
+                      child: FilterChip(
+                        label: Text(filter),
+                        selected: _selectedFilter == filter,
+                        onSelected: (selected) {
+                          setState(() => _selectedFilter = filter);
+                        },
+                        backgroundColor: Colors.grey[100],
+                        selectedColor: Color(0xFF355E3B),
+                        labelStyle: GoogleFonts.poppins(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: _selectedFilter == filter
+                              ? Colors.white
+                              : Colors.black87,
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                  SizedBox(width: 8),
+                  Container(
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Colors.grey[300]!),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(Icons.tune, size: 18, color: Colors.black87),
+                        SizedBox(width: 4),
+                        Text(
+                          'Filter',
+                          style: GoogleFonts.poppins(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                    padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  ),
+                ],
               ),
             ),
           ),
-        ],
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _selectedIndex,
-        selectedItemColor: Color(0xFF355E3B),
-        unselectedItemColor: Colors.grey,
-        backgroundColor: Colors.white,
-        type: BottomNavigationBarType.fixed,
-        onTap: (index) => setState(() => _selectedIndex = index),
-        items: [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.calendar_today), label: 'Schedule'),
-          BottomNavigationBarItem(icon: Icon(Icons.notifications), label: 'Notifications'),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+          // Doctor Cards List
+          Expanded(
+            child: ListView.builder(
+              padding: EdgeInsets.all(16),
+              itemCount: doctors.length,
+              itemBuilder: (context, index) {
+                final doctor = doctors[index];
+                return DoctorCard(doctor: doctor);
+              },
+            ),
+          ),
         ],
       ),
     );
   }
 }
 
-class _ServiceButton extends StatelessWidget {
-  final String label;
-  final IconData icon;
+class DoctorCard extends StatelessWidget {
+  final Map<String, dynamic> doctor;
 
-  const _ServiceButton(this.label, this.icon);
+  const DoctorCard({required this.doctor});
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      margin: EdgeInsets.only(bottom: 16),
+      padding: EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
@@ -163,76 +163,189 @@ class _ServiceButton extends StatelessWidget {
           BoxShadow(
             color: Colors.black.withOpacity(0.05),
             blurRadius: 8,
+            offset: Offset(0, 2),
           ),
         ],
       ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: () {},
-          borderRadius: BorderRadius.circular(12),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+      child: Column(
+        children: [
+          // Doctor Info Row
+          Row(
             children: [
-              Icon(icon, color: Color(0xFF355E3B), size: 32),
-              SizedBox(height: 8),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style: GoogleFonts.poppins(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w500,
-                  color: Colors.black87,
+              // Avatar
+              Stack(
+                children: [
+                  Container(
+                    width: 80,
+                    height: 80,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8),
+                      image: DecorationImage(
+                        image: AssetImage(doctor['avatar'] as String),
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: Image.asset(
+                        doctor['avatar'] as String,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Container(
+                            color: Colors.grey[300],
+                            child: Icon(Icons.person, size: 40),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                  if (doctor['isOnline'] as bool)
+                    Positioned(
+                      bottom: 0,
+                      right: 0,
+                      child: Container(
+                        width: 16,
+                        height: 16,
+                        decoration: BoxDecoration(
+                          color: Colors.green,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: Colors.white, width: 2),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              SizedBox(width: 12),
+              // Doctor Details
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          doctor['name'] as String,
+                          style: GoogleFonts.poppins(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.black87,
+                          ),
+                        ),
+                        Row(
+                          children: [
+                            Icon(Icons.star, size: 16, color: Colors.orange),
+                            SizedBox(width: 4),
+                            Text(
+                              doctor['rating'].toString(),
+                              style: GoogleFonts.poppins(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.black87,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 4),
+                    Text(
+                      doctor['specialty'] as String,
+                      style: GoogleFonts.poppins(
+                        fontSize: 11,
+                        color: Colors.grey[600],
+                      ),
+                    ),
+                    SizedBox(height: 4),
+                    Text(
+                      doctor['languages'] as String,
+                      style: GoogleFonts.poppins(
+                        fontSize: 11,
+                        color: Colors.grey[600],
+                      ),
+                    ),
+                    SizedBox(height: 4),
+                    Text(
+                      'Exp : ${doctor['experience']}',
+                      style: GoogleFonts.poppins(
+                        fontSize: 11,
+                        color: Colors.grey[600],
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _AppointmentTile extends StatelessWidget {
-  final String title;
-
-  const _AppointmentTile(this.title);
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 6,
-          ),
-        ],
-      ),
-      child: Padding(
-        padding: EdgeInsets.all(12),
-        child: Row(
-          children: [
-            CircleAvatar(
-              backgroundColor: Color(0xFF355E3B).withOpacity(0.2),
-              child: Icon(Icons.person, color: Color(0xFF355E3B), size: 20),
-            ),
-            SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                title,
-                style: GoogleFonts.poppins(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w500,
-                  color: Colors.black87,
+          SizedBox(height: 12),
+          // Price and Buttons Row
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      doctor['price'] as String,
+                      style: GoogleFonts.poppins(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.red,
+                      ),
+                    ),
+                    SizedBox(height: 8),
+                    OutlinedButton(
+                      onPressed: () {
+                        Navigator.pushNamed(
+                          context,
+                          '/choose-consultation',
+                        );
+                      },
+                      style: OutlinedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        side: BorderSide(color: Color(0xFF355E3B)),
+                        minimumSize: Size(double.infinity, 36),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
+                      child: Text(
+                        'Schedule',
+                        style: GoogleFonts.poppins(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF355E3B),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ),
-            Icon(Icons.arrow_forward_ios, size: 14, color: Colors.grey),
-          ],
-        ),
+              SizedBox(width: 12),
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: () {},
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Color(0xFF355E3B),
+                    minimumSize: Size(double.infinity, 36),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  child: Text(
+                    'Free Call',
+                    style: GoogleFonts.poppins(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
