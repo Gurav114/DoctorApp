@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'home_screen.dart';
+import 'appointments_screen.dart';
 
 class CallEndedScreen extends StatelessWidget {
   static const routeName = '/call-ended';
@@ -10,186 +10,255 @@ class CallEndedScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Color(0xFFF6F8F6),
       appBar: AppBar(
-        title: Text(
-          'Consultation Summary',
-          style: GoogleFonts.poppins(
-            color: Colors.black,
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
+        leading: GestureDetector(
+          onTap: () => Navigator.pop(context),
+          child: Padding(
+            padding: EdgeInsets.all(16),
+            child: Icon(
+              Icons.close,
+              color: Colors.black87,
+              size: 24,
+            ),
           ),
         ),
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: SizedBox.shrink(),
+        actions: [
+          Padding(
+            padding: EdgeInsets.all(16),
+            child: Row(
+              children: [
+                Icon(Icons.account_balance_wallet,
+                    color: Colors.black87, size: 18),
+                SizedBox(width: 4),
+                Text(
+                  '₹150',
+                  style: GoogleFonts.poppins(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.black87,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.all(16),
+          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 24),
           child: Column(
             children: [
-              // Success Icon
-              Icon(
-                Icons.check_circle,
-                color: Colors.green,
-                size: 64,
-              ),
-              SizedBox(height: 16),
-              Text(
-                'Consultation Completed',
-                style: GoogleFonts.poppins(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.black87,
+              // Doctor avatar
+              Container(
+                width: 100,
+                height: 100,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.1),
+                      blurRadius: 8,
+                      offset: Offset(0, 2),
+                    ),
+                  ],
                 ),
-              ),
-              SizedBox(height: 24),
-
-              // Doctor Info
-              Card(
-                child: Padding(
-                  padding: EdgeInsets.all(16),
-                  child: Row(
-                    children: [
-                      CircleAvatar(
-                        radius: 32,
-                        backgroundColor: Color(0xFF355E3B),
-                        child: Icon(
-                          Icons.person,
-                          color: Colors.white,
-                          size: 32,
-                        ),
-                      ),
-                      SizedBox(width: 16),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Dr. Sarah Johnson',
-                              style: GoogleFonts.poppins(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            Text(
-                              'Duration: 23 minutes',
-                              style: TextStyle(
-                                color: Colors.grey,
-                                fontSize: 12,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
+                child: CircleAvatar(
+                  radius: 50,
+                  backgroundColor: Colors.grey[300],
+                  child: Icon(
+                    Icons.person,
+                    color: Colors.grey[600],
+                    size: 50,
                   ),
                 ),
               ),
-              SizedBox(height: 16),
+              SizedBox(height: 20),
 
-              // Doctor Notes
-              Card(
-                child: Padding(
-                  padding: EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Doctor Notes',
-                        style: GoogleFonts.poppins(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      SizedBox(height: 12),
-                      Text(
-                        'Patient shows good health. Prescribed medications as discussed. Follow up in 2 weeks.',
-                        style: TextStyle(
-                          color: Colors.grey[700],
-                          fontSize: 12,
-                          height: 1.6,
-                        ),
-                      ),
-                    ],
+              // Doctor name with online indicator
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    'Dr. Prem',
+                    style: GoogleFonts.poppins(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.black87,
+                    ),
                   ),
-                ),
+                  SizedBox(width: 6),
+                  Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.green,
+                    ),
+                  ),
+                ],
               ),
               SizedBox(height: 16),
 
-              // Prescriptions
-              Card(
-                child: Padding(
-                  padding: EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            'Prescriptions',
-                            style: GoogleFonts.poppins(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                            ),
+              // Call Ended status - green
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.call_end,
+                    color: Colors.green[600],
+                    size: 18,
+                  ),
+                  SizedBox(width: 6),
+                  Text(
+                    'Call Ended',
+                    style: GoogleFonts.poppins(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.green[600],
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 40),
+
+              // Call details card
+              Container(
+                padding: EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.05),
+                      blurRadius: 8,
+                      offset: Offset(0, 2),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    Column(
+                      children: [
+                        Icon(
+                          Icons.call_received,
+                          color: Color(0xFF355E3B),
+                          size: 28,
+                        ),
+                        SizedBox(height: 12),
+                        Text(
+                          'Consultation Duration',
+                          style: GoogleFonts.poppins(
+                            fontSize: 11,
+                            color: Colors.grey[600],
                           ),
-                          TextButton(
-                            onPressed: () {},
-                            child: Text('Download'),
+                        ),
+                        SizedBox(height: 6),
+                        Text(
+                          '05:56',
+                          style: GoogleFonts.poppins(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.black87,
                           ),
-                        ],
-                      ),
-                      SizedBox(height: 12),
-                      Text(
-                        '• Aspirin 100mg - Once daily',
-                        style: TextStyle(fontSize: 12),
-                      ),
-                      SizedBox(height: 8),
-                      Text(
-                        '• Vitamin D - Twice daily',
-                        style: TextStyle(fontSize: 12),
-                      ),
-                    ],
-                  ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(width: 20),
+                    Column(
+                      children: [
+                        Icon(
+                          Icons.wallet,
+                          color: Color(0xFF355E3B),
+                          size: 28,
+                        ),
+                        SizedBox(height: 12),
+                        Text(
+                          'Total Amount Deducted',
+                          style: GoogleFonts.poppins(
+                            fontSize: 11,
+                            color: Colors.grey[600],
+                          ),
+                        ),
+                        SizedBox(height: 6),
+                        Text(
+                          '₹369',
+                          style: GoogleFonts.poppins(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.black87,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
-              SizedBox(height: 24),
+              SizedBox(height: 60),
 
-              // Buttons
-              ElevatedButton(
-                onPressed: () => Navigator.pushNamedAndRemoveUntil(
-                  context,
-                  HomeScreen.routeName,
-                  (route) => false,
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Color(0xFF355E3B),
-                  minimumSize: Size(double.infinity, 48),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
+              // Call Again button
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: () {
+                    // Navigate back to Home or Appointments to schedule another call
+                    Navigator.pushNamedAndRemoveUntil(
+                      context,
+                      AppointmentsScreen.routeName,
+                      (route) => false,
+                    );
+                  },
+                  style: OutlinedButton.styleFrom(
+                    side: BorderSide(
+                      color: Color(0xFF355E3B),
+                      width: 1.5,
+                    ),
+                    padding: EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
                   ),
-                ),
-                child: Text(
-                  'Back to Home',
-                  style: TextStyle(color: Colors.white),
+                  child: Text(
+                    'Call Again',
+                    style: GoogleFonts.poppins(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF355E3B),
+                    ),
+                  ),
                 ),
               ),
               SizedBox(height: 12),
-              OutlinedButton(
-                onPressed: () {},
-                style: OutlinedButton.styleFrom(
-                  minimumSize: Size(double.infinity, 48),
-                  side: BorderSide(color: Color(0xFF355E3B), width: 1.5),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
+
+              // Done button
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.pushNamedAndRemoveUntil(
+                      context,
+                      AppointmentsScreen.routeName,
+                      (route) => false,
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Color(0xFF355E3B),
+                    padding: EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  child: Text(
+                    'Done',
+                    style: GoogleFonts.poppins(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
-                child: Text(
-                  'Schedule Follow-up',
-                  style: TextStyle(color: Color(0xFF355E3B)),
-                ),
               ),
-              SizedBox(height: 16),
             ],
           ),
         ),

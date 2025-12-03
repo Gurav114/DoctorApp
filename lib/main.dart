@@ -16,6 +16,7 @@ import 'screens/incoming_call_screen.dart';
 import 'screens/call_waiting_screen.dart';
 import 'screens/video_call_screen.dart';
 import 'screens/call_ended_screen.dart';
+import 'screens/call_no_answer_screen.dart';
 
 void main() {
   runApp(DoctorConsumerApp());
@@ -46,6 +47,7 @@ class DoctorConsumerApp extends StatelessWidget {
         CallWaitingScreen.routeName: (_) => CallWaitingScreen(),
         VideoCallScreen.routeName: (_) => VideoCallScreen(),
         CallEndedScreen.routeName: (_) => CallEndedScreen(),
+        CallNoAnswerScreen.routeName: (_) => CallNoAnswerScreen(),
       },
     );
   }

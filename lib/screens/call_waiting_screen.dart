@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'dart:async';
 import 'video_call_screen.dart';
+import 'call_no_answer_screen.dart';
 
 class CallWaitingScreen extends StatefulWidget {
   static const routeName = '/call-waiting';
@@ -12,12 +13,15 @@ class CallWaitingScreen extends StatefulWidget {
 
 class _CallWaitingScreenState extends State<CallWaitingScreen> {
   late Timer _dotTimer;
+  late Timer _callTimeout;
   int _dotCount = 0;
+  int _callDuration = 0;
 
   @override
   void initState() {
     super.initState();
     _startDotAnimation();
+    _startCallTimeout();
   }
 
   void _startDotAnimation() {
@@ -30,9 +34,29 @@ class _CallWaitingScreenState extends State<CallWaitingScreen> {
     });
   }
 
+  void _startCallTimeout() {
+    // Simulate call ringing for 30 seconds before "no answer"
+    _callTimeout = Timer(Duration(seconds: 30), () {
+      if (mounted) {
+        _dotTimer.cancel();
+        Navigator.pushReplacementNamed(context, CallNoAnswerScreen.routeName);
+      }
+    });
+
+    // Update call duration every second
+    Timer.periodic(Duration(seconds: 1), (timer) {
+      if (mounted) {
+        setState(() {
+          _callDuration++;
+        });
+      }
+    });
+  }
+
   @override
   void dispose() {
     _dotTimer.cancel();
+    _callTimeout.cancel();
     super.dispose();
   }
 
