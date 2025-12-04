@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "705513849682",
+    "project_id": "doctorconsumerapp",
+    "storage_bucket": "doctorconsumerapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:705513849682:android:f0bc98ca91fe9fe623308b",
+        "android_client_info": {
+          "package_name": "com.example.doctorapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDTLWVPiYg_Hd5xKPiH2a8DF3Le1Zml_K8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
